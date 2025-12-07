@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Feliz Cumple</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #ffe4ec;
+            padding: 20px;
+            display: flex;
+            justify-content: center
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 4px 20px #0002
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc
+        }
+
+        button {
+            background: #ff5f8a;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer
+        }
+
+        .count {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px
+        }
+
+        .unit {
+            background: #ffd6e4;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 60px
+        }
+
+        .num {
+            font-size: 20px;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Feliz cumpleaños <span id="nameDisplay">[Nombre]</span> 🎉</h2>
+
+        <label>Nombre</label>
+        <input id="nameInput" type="text" placeholder="Escribe su nombre" />
+
+        <label>Fecha de cumpleaños</label>
+        <input id="dateInput" type="date" />
+
+        <button id="applyBtn">Aplicar</button>
+
+        <h3 id="countMsg" style="text-align:center;margin-top:10px">Faltan</h3>
+        <div class="count">
+            <div class="unit">
+                <div class="num" id="days">0</div>
+                <div>Días</div>
+            </div>
+            <div class="unit">
+                <div class="num" id="hours">0</div>
+                <div>Horas</div>
+            </div>
+            <div class="unit">
+                <div class="num" id="minutes">0</div>
+                <div>Min</div>
+            </div>
+            <div class="unit">
+                <div class="num" id="seconds">0</div>
+                <div>Seg</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById("nameInput");
+        const nameDisplay = document.getElementById("nameDisplay");
+        const dateInput = document.getElementById("dateInput");
+        const applyBtn = document.getElementById("applyBtn");
+        const daysEl = document.getElementById("days");
+        hoursEl = document.getElementById("hours");
+        minutesEl = document.getElementById("minutes");
+        secondsEl = document.getElementById("seconds");
+        countMsg = document.getElementById("countMsg");
+
+        let targetDate = null;
+
+        function updateCountdown() {
+            if (!targetDate) return;
+            let now = new Date();
+            let diff = targetDate - now;
+            if (diff <= 0) { countMsg.textContent = "¡Es hoy! 🎂"; return; }
+            let s = Math.floor(diff / 1000);
+            let d = Math.floor(s / 86400);
+            let h = Math.floor((s % 86400) / 3600);
+            let m = Math.floor((s % 3600) / 60);
+            let sec = s % 60;
+            daysEl.textContent = d;
+            hoursEl.textContent = h;
+            minutesEl.textContent = m;
+            secondsEl.textContent = sec;
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        applyBtn.onclick = () => {
+            nameDisplay.textContent = nameInput.value || "[Nombre]";
+            if (dateInput.value) {
+                targetDate = new Date(dateInput.value + "T00:00:00");
+                updateCountdown();
+            }
+        };
+    </script>
+</body>
+
+</html>
